@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Prank Sound Fixed</title>
+
+<style>
+body{
+    background:black;
+    color:red;
+    font-family:monospace;
+    text-align:center;
+    padding-top:100px;
+}
+button{
+    padding:15px 25px;
+    font-size:18px;
+    margin:10px;
+}
+.start{background:red;color:white;}
+.stop{background:lime;color:black;}
+</style>
+</head>
+
+<body>
+
+<h1>IDIOT</h1>
+
+<button class="start" onclick="startAll()">START</button>
+
+<script>
+let vibInterval;
+let soundInterval;
+let ctx;
+
+// BOOM
+function boom(){
+    if(!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+
+    let osc = ctx.createOscillator();
+    let gain = ctx.createGain();
+
+    osc.type = "square";
+    osc.frequency.value = 70;
+
+    gain.gain.setValueAtTime(1, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start();
+    osc.stop(ctx.currentTime + 0.3);
+}
+
+// LAUGH REALISTIC (HA HA HA)
+function laugh(){
+    if(!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+
+    let osc = ctx.createOscillator();
+    let gain = ctx.createGain();
+
+    osc.type = "sawtooth";
+
+    osc.frequency.setValueAtTime(300, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(500, ctx.currentTime + 0.1);
+    osc.frequency.exponentialRampToValueAtTime(250, ctx.currentTime + 0.25);
+
+    gain.gain.setValueAtTime(0.6, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start();
+    osc.stop(ctx.currentTime + 0.3);
+}
+
+function startAll(){
+
+    stopAll();
+
+    vibInterval = setInterval(()=>{
+        if(navigator.vibrate){
+            navigator.vibrate([200,100,300]);
+        }
+    },1000);
+
+    soundInterval = setInterval(()=>{
+        boom();
+        laugh();
+    }, 1);
+}
+
+function stopAll(){
+    clearInterval(vibInterval);
+    clearInterval(soundInterval);
+
+    if(navigator.vibrate){
+        navigator.vibrate(0);
+    }
+}
+</script>
+
+</body>
+</html>
